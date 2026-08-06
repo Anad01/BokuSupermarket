@@ -1,7 +1,7 @@
-const mongose = require("mongoose");
+const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 
-const UserSchema = new mongose.Schema({
+const UserSchema = new mongoose.Schema({
     name: {
         type: String,
         required: true
@@ -19,17 +19,23 @@ const UserSchema = new mongose.Schema({
         type: String,
         required: true
     },
+    HasAdminAccess: {
+        type: Boolean,
+        default: false
+    },
     phone: {
         type: String,
         required: true
     },
     role: {
         type: String,
-        enum: ['admin', 'user'],
+        enum: ['super_admin', 'storekeeper', 'user'],
         default: 'user'
-    },
-        timestamps: true//Date created and updated
+    }
+}, {
+    timestamps: true // Date created and updated
 });
 
 //create model from schema
-const User = mongose.model("User", UserSchema);
+const User = mongoose.model("User", UserSchema);
+module.exports = User;

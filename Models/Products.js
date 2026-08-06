@@ -1,5 +1,5 @@
-const mongose = require("mongoose");
-const ProductSchema = new mongose.Schema({
+const mongoose = require("mongoose");
+const ProductSchema = new mongoose.Schema({
     name: {
         type: String,
         required: true
@@ -15,9 +15,14 @@ const ProductSchema = new mongose.Schema({
     quantity: {
         type: Number,
         required: true
-    }
+    },
+    color: {
+        type: String,
+        //required: true
+    }    
 }, {
     timestamps: true
 });
 //create model from schema
-const Product = mongose.model("Product", ProductSchema);
+const Product = mongoose.model("Product", ProductSchema);
+module.exports = Product;
