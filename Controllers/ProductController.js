@@ -1,10 +1,10 @@
 const Product = require('../Models/Products');
 
-// Create a new product
+//Create a new product
 exports.createProduct = async (req, res) => {
     try {
         const { name, description, price, quantity, color } = req.body;
-        const product = new Product({ name, description, price, quantity, color });
+        const product = new Product({ name, description, price, quantity });
 
         await product.save();
         res.status(201).json({ message: 'Product created successfully', product });
@@ -13,17 +13,13 @@ exports.createProduct = async (req, res) => {
     }
 };
 
-// Update a product
+//update a product
 exports.updateProduct = async (req, res) => {
     try {
         const { id } = req.params;
         const { name, description, price, quantity, color } = req.body;
 
-        const product = await Product.findByIdAndUpdate(
-            id,
-            { name, description, price, quantity, color },
-            { new: true }
-        );
+        const product = await Product.findByIdAndUpdate(id, { name, description, price, quantity, color }, { new: true });
 
         if (!product) {
             return res.status(404).json({ message: 'Product not found' });
@@ -35,7 +31,7 @@ exports.updateProduct = async (req, res) => {
     }
 };
 
-// Delete a product
+//delete a product
 exports.deleteProduct = async (req, res) => {
     try {
         const { id } = req.params;
